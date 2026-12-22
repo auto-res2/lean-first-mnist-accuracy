@@ -1,0 +1,24 @@
+name = "LeanFirstExperiment"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.31.0"
+
+[[lean_lib]]
+name = "MlReliabilityConditions"
+
+[[lean_lib]]
+name = "CodeSpecificationTemplate"
+
+[[lean_lib]]
+name = "Declarations"
+
+[[lean_lib]]
+name = "TargetClaims"
+
+[[lean_lib]]
+name = "ProveTree"
+
+[[lean_lib]]
+name = "PaperClaims"

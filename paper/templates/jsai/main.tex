@@ -1,0 +1,36 @@
+\documentclass[twocolumn]{jarticle}
+\usepackage{jsaiac}
+\usepackage[dvipdfmx,hidelinks]{hyperref}
+% 文は \target{節}{文}（偽の節は \negtarget{節}{文}）で、ターゲット主張の木の節を 1 つ指す。値は埋め込みで書き、数をじかに書かない。
+% 何を使ったか（モデル、設定値、件数など）は宣言の値 \decl{鍵}、宣言に値の無い結果（評価指標の集計値など）は記録の値 \val{鍵}。
+% 定義（values.tex）は、workflow が verification/values.json と verification/declared.json と verification/judgement.json から作る
+\input{values}
+
+% 題は日本語だけにする。英語の題と連絡先は書かない
+\title{
+\jtitle{（題）}
+}
+
+% 著者と所属は書かない。所属の行を消すと jsaiac.sty が止まるので、空で置く
+\author{}
+\affiliate{}
+
+% 要旨は日本語で書く。要旨の中の \ref は「??」になるので、使わない
+\begin{abstract}
+（要旨）
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{はじめに}
+
+\section{手法}
+
+\section{実験}
+
+\begin{thebibliography}{9}
+\bibitem{repository} この研究のリポジトリ: （URL）
+\end{thebibliography}
+
+\end{document}

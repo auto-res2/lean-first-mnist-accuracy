@@ -1,36 +1,55 @@
 # AGENTS.md
 
-This repository is an AIRAS research project. Its record is
-`.research/record.json`, written only through the airas MCP tools
-(`preregister_record`, `update_record`, `append_to_record`). Never edit it
-by hand.
+形式化ファーストの研究の、実験リポジトリ。研究を進める agent は、最初にこのファイルを読む。仕組みの説明は、検証機構の docs（https://github.com/auto-res2/lean-first-verification/tree/main/docs）にある。
 
-## Every claim names its verifier
+## 進め方
 
-A claim is one falsifiable sentence plus the verifier that will judge it.
-The record rejects a claim without `verifier.kind`. Choose one:
+1. 実験コード（`src/`）と実行の設定（`verification/execution.json`）を書いて、commit する。実行の設定の例と欄の説明は `examples/execution/`。
+2. その commit の番号を、宣言（`verification/lean/Declarations.lean`）の `declaredCommit` に入れる。宣言と、ターゲット主張（`verification/lean/TargetClaims.lean`）を書いて、commit する。辞書と仕様のテンプレートは、`uv run --quiet --no-project --python 3.12 --with-requirements verification/airas_version.txt python -m airas.verification copy_lean_files` で `verification/lean` に写す（commit しない）。 push すると、`build_declarations` が自動で動く。Lean がビルドでき、記録に依る節が未検証の木が書けることを確かめる。失敗したら、直して push する。
+3. 試運転をする。`run_experiment sanity` を起動する（成功すると `verify` が自動で動く）。`build_paper` を起動する（成功すると `verify_paper` が自動で動く）。通るまで、何度やり直してもよい。
+4. 本番を実行する。`run_experiment full`。
+5. 本番の run が成功すると、`verify` が自動で動く。出力（artifact `judgement`。`verification/declared.json` を含む）を、そのまま commit する。未検証の節があれば、利用者に示す。その節を分解し、式の了解をもらって、試運転と本番をもう一度実行する。
+6. 論文（`paper/main.tex`）と、論文の主張（`verification/lean/PaperClaims.lean`）を書いて commit し、`build_paper` を起動する（成功すると `verify_paper` が自動で動く）。出力（artifact `paper-judgement`）を、そのまま commit する。論文の照合は、ビルドの commit から見て `verification/judgement.json` を最後に変えた commit の判定を使う。
 
-| `verifier.kind` | use for | what it checks |
-|---|---|---|
-| `seyval` | machine-learning experiments run on the platform | metrics under `.research/results/<run_id>/` match the platform's stored run outputs |
-| `lean` | mathematical statements | the theorem compiles under the declared toolchain with only the allowed axioms |
-| `llm_judge` | claims neither of the above can judge | a dated model scores the evidence against a rubric file in this repository |
+## 守ること
 
-A claim no verifier can judge is not a claim: rephrase it until one can,
-or drop it.
+- 本番は、利用者の了解をもらえば、もう一度実行してよい。本番の run は、失敗したものや止まったものも含めて、すべて履歴に残す。消さない。
+- 検証（`verify`、`verify_paper`）は、自動で動く。自分で起動したり、やり直したりしない。
+- 宣言（`Declarations.lean` と `TargetClaims.lean`）、workflow、hook の設定、検証機構の版（`verification/airas_version.txt`）を変えるのは、本番を起動する前だけ。本番の後に変えたら、本番をもう一度実行する。
+- 評価に使うデータの中身を見ない。試しは、試運転の合成データで行う。
+- 実験、検証、論文のビルドは、workflow で動かす。手元で動かした結果は、証拠にしない。
+- 本番の `run-output` は、手元に取り込まない。取り込むのは、検証の出力と、論文の artifact だけ。
+- 鍵の中身を読まない、表示しない。鍵は、リポジトリの secret に置く。
+- 偽の行、値が取れない行、未検証の節は、そのまま報告する。偽を真にするために、宣言や条件を後から変えない。未検証の節は、分解して、本番をもう一度実行してよい。
+- Lean の命題を足すとき、変えるときは、式を利用者に見せて、了解をもらってからにする。
 
-## Order
+## 宣言の書き方
 
-Claims, criteria and predicted intervals are committed before any pilot or
-full run, on top of the experiment code. Results come back through
-`import_run_outputs` with provenance. Nothing in the record is rewritten to
-fit data later; a refuted claim is a negative result.
+- C と T の説明（コメント）には、Lean の式が言うことだけを書く。出どころ、解釈、言い換えを足さない。
+- 新しい条件の文は、既にある条件の文の型に揃える。
+- 検証できない条件と、まだ証明していない T は、命題を書いたうえで、証明を `sorry` で置く（例: `theorem T4.proof (record : Record) : T4 record := sorry`）。検証は、その節と、その上の節を、未検証にする。真にしない。
+- 節の命題や、その定理が、`sorry` か、axiom（Lean の標準のもの、公理 A1〜A3 の文、公理として置いた信頼性条件の文のほか）に頼ると、その節は未検証になる。
+- 計算機は、`DeclaredHardwareAndOs` の `machine` に、自前の計算機（`.own`）か、外部サービスの計算機（`.service`）のどちらかで書く。外部サービスの計算機は、`MachineTypes` にある名前で指す（例: `machine := .service MachineTypes.ubicloudStandard8`）。自前の計算機は、CPU（`recordedCpus`）とカーネルのリリース（`recordedKernelReleases`）に、試運転の記録の値を並べる。外部サービスの計算機は、記録に出た CPU とカーネルのリリースが AIRAS のリストに無いと、照合が偽になる（リストは AIRAS の側で足す）。
+- LLM の送り先は、`DeclaredLlmCall` の `endpoint` に、自前ホスト（`.selfHosted "<送り先>"`）か、外部サービス（`.service "<送り先>"`）のどちらかで書く。
+- 外部サービスを宣言すると、「実験に使われた計算機の値は、計算機が返した値と一致する」と「応答したモデルの名前は、レスポンスが返したモデルの名前と一致する」の条件は、その外部サービスが AIRAS のリスト（`MachineTypes.suppliedByService`、`LlmServices.endpoints`）にあれば、公理として置かれる。リストに無い外部サービスと、自前の計算機では、その条件は未検証になる。リストは AIRAS の側にあり、研究のリポジトリでは足せない。
 
-Literature enters `.research/sources/` only from CI: `dispatch_literature_fetch`
-fetches query results or exact papers specified by `arxiv_ids` and/or `dois`
-in `fetch_literature.yml`, which commits them onto the branch; pull it, then
-read the sources. Never write `.research/sources/` by hand — the gate compares each source new to the default branch with the
-artifact of the run it claims to come from.
+## 実験コードの書き方
 
-The step-by-step flow is in the `airas` plugin skills (`auto-research`
-first). `get_prompts(step="hypothesis_and_design")` returns the claim shape.
+- 標準の Python と、よく知られたライブラリだけを使う。検証器に合わせた独自の作り（独自の例外のクラスなど）を入れない。
+
+## 論文の書き方
+
+- `paper/templates/jsai/` の `main.tex` と `jsaiac.sty` を `paper/` に写し、その骨組みから書く。題は日本語だけ。著者、所属、連絡先は書かない。要旨は日本語で書く。
+- 文は `\target{節}{文}` で、ターゲット主張の木の節を 1 つ指す。偽の節は `\negtarget{節}{文}` で、「“偽の文” は偽である」のような否定の形で書く。
+- 値は、じかに書かず、埋め込みで書く。本文に、数字をじかに書かない。
+  - 何を使ったか（モデル、設定値、件数など）は、宣言の値（`\decl{鍵}`。鍵は `verification/declared.json` の欄）で書く。予定と違えば C が偽になり、否定の文に宣言の値が残る。
+  - 宣言の値は、その宣言を使う C（か、その C を下に持つ T）を指す文にだけ書く。
+  - 宣言に値の無い結果（評価指標の集計値など）は、記録の値（`\val{鍵}`。鍵は `verification/values.json` の欄）で書く。
+- 検証の結果（主張の番号、判定、その件数）は、論文に書かない。検証の結果は、文ごとに持つ情報で、本文に書くものではない。
+- 書けるのは、検証済みのことだけ。書きたいことが増えたら、先にターゲット主張に足して、検証する。
+- 要旨の中で `\ref` を使わない（「??」になる）。
+- 文は「。」で終える。開発用の版（artifact `paper` の `review.pdf`）が、文ごとに番号を付け、指す節が未検証のときと、木に無いときだけ赤にする。
+
+## agent のログ
+
+- hook は、最初の道具の呼び出しから動く。hook が失敗しても、道具の呼び出しは止まらない。始めに道具を 1 回呼んだ後、`$HOME/.cache/formal-first-verification/hook-errors.log` に、新しい行が増えていないことを確かめる。増えていれば、止めて報告する。

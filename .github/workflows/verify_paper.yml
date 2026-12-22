@@ -1,101 +1,63 @@
-name: "Verify Paper"
-run-name: "🔎 Verify the paper"
+name: verify_paper
+# 論文のビルドが成功したら、自動で動く。agent には起動させない（呼ばない、呼ぶ時を選ぶ、回し直す、を無くすため）
+run-name: verify_paper (${{ github.event.workflow_run.display_title }})
 
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
+  workflow_run:
+    workflows: [build_paper]
+    types: [completed]
 
 permissions:
   contents: read
   actions: read
 
-defaults:
-  run:
-    shell: bash
-
 jobs:
-  verify-paper:
-    name: Verify the paper
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+  verify:
+    if: github.event.workflow_run.conclusion == 'success'
+    # 木を定理にする Lean は 1 本で、記録（verification/paper_values.json）を読む。論文の主張の木では、メモリのピークが 15 GB を超える
+    runs-on: ${{ vars.RUNNER || 'ubicloud-standard-8' }}
+    timeout-minutes: 2880
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # 論文のビルドの commit と、判定の結果の commit を読むので、履歴をすべて取る
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v6
 
-      # Values only, no PDF build: the build commits back onto the protected
-      # branch, so it stays in the non-required publish_paper workflow. A
-      # repository with no paper yet passes.
-      - name: Verify paper values against the record
+      - name: Lean を入れる（版は verification/lean/lean-toolchain が決める）
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Mathlib のビルド済みのファイルを取得する
+        run: lake exe cache get
+        working-directory: verification/lean
+
+      # 論文のビルドの最新の run と、判定の結果から PaperCheck を作り、記録に足して verification/paper_values.json に書き、verification/lean/PaperClaims.lean の TP を判定する。
+      # LLM as a judge のモデルは、リポジトリの変数 LLM_JUDGE_MODEL（無ければ RIKYU の kimi-k3.1-pro）
+      - run: uv run --no-project --python 3.12 --with-requirements verification/airas_version.txt python -m airas.verification verify_paper ${{ github.repository }} paper/main.tex ${{ vars.LLM_JUDGE_MODEL || 'rikyu/kimi-k3.1-pro' }} TP
         env:
-          SEYVAL_API_KEY: ${{ secrets.SEYVAL_API_KEY }}
           GH_PERSONAL_ACCESS_TOKEN: ${{ github.token }}
-        run: |
-          # airas の commit SHA は、airas 側の CI（pin_airas_template.yml）によって自動的に書き換えられる。
-          uvx --from "airas @ git+https://github.com/airas-org/airas.git@5c2a3dfb1156fd8e2262ed0eb30fd39e49eccdba#subdirectory=backend" \
-            airas verify-paper --local-path .
+          RIKYU_API_KEY: ${{ secrets.RIKYU_API_KEY }}
+          VERCEL_AI_GATEWAY_API_KEY: ${{ secrets.VERCEL_AI_GATEWAY_API_KEY }}
 
-      # A paper.pdf commit is the Publish Paper build of its parent and nothing
-      # else: the paper gate is where the paper's own files are held to the
-      # record, so the PDF is held here too.
-      - name: Cross-check paper.pdf against the Publish Paper artifact
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          fail() { echo "::error::$*"; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-judgement
+          path: |
+            verification/paper_check.json
+            verification/paper_judgement.json
+            verification/paper_values.json
+          if-no-files-found: warn
 
-          if ! git rev-parse --verify -q HEAD~1 > /dev/null; then
-            changed=$(git show --name-only --format= HEAD)
-          else
-            changed=$(git diff --name-only HEAD~1 HEAD)
-          fi
-          pdf_re='^\.research/latex/[^/]+/paper\.pdf$'
-          pdfs=$(printf '%s\n' "$changed" | grep -E "$pdf_re" || true)
-          if [ -z "$pdfs" ]; then
-            echo "HEAD does not change paper.pdf; nothing to cross-check."
-            exit 0
-          fi
-
-          others=$(printf '%s\n' "$changed" | grep -v -E "$pdf_re" || true)
-          if [ -n "$others" ]; then
-            fail "a commit that changes paper.pdf may change nothing else; also touches: $(echo "$others" | tr '\n' ' ')"
-          fi
-          git rev-parse --verify -q HEAD~1 > /dev/null \
-            || fail "paper.pdf cannot arrive in a root commit: no Publish Paper run can have built it"
-          parent=$(git rev-parse HEAD~1)
-
-          runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${parent}&per_page=100" \
-            --jq '[.workflow_runs[] | select(.path == ".github/workflows/publish_paper.yml" and (.conclusion == null or .conclusion == "success")) | .id] | .[]')
-          [ -n "$runs" ] || fail "no Publish Paper run built ${parent}; a paper.pdf commit must follow the run that produced it"
-
-          artifact=""
-          for run in $runs; do
-            artifact=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run}/artifacts" \
-              --jq ".artifacts[] | select(.name == \"verified-paper-${parent}\" and .expired == false) | .id" | head -1)
-            [ -n "$artifact" ] && break
-          done
-          [ -n "$artifact" ] || fail "no verified-paper-${parent} artifact on any Publish Paper run for ${parent}"
-
-          tmp=$(mktemp -d)
-          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact}/zip" > "$tmp/artifact.zip"
-          unzip -q "$tmp/artifact.zip" -d "$tmp/artifact"
-
-          for committed in $pdfs; do
-            template=$(basename "$(dirname "$committed")")
-            built="$tmp/artifact/${template}.pdf"
-            [ -f "$built" ] || fail "artifact verified-paper-${parent} holds no ${template}.pdf for ${committed}"
-            want=$(sha256sum "$built" | cut -d' ' -f1)
-            have=$(sha256sum "$committed" | cut -d' ' -f1)
-            if [ "$want" != "$have" ]; then
-              fail "${committed} (sha256 ${have}) is not the PDF Publish Paper built from ${parent} (sha256 ${want})"
-            fi
-            echo "${committed} is byte-identical to artifact verified-paper-${parent} (sha256 ${have})."
-          done
+  # artifact は保存期間（90 日）で消えるので、終わったらすぐ、ブランチ artifacts へ写す
+  # 書き込みの権限は、この job にだけ渡す（上の job は、agent の書いたものを動かすので渡さない）
+  save:
+    needs: verify
+    if: always() && github.event.workflow_run.conclusion == 'success'
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/save_artifacts.yml
