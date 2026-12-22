@@ -1,0 +1,11 @@
+{"type":"tools-used","tools":["Read","Bash","ToolSearch","AskUserQuestion","mcp__airas__prepare_repository","mcp__airas__set_github_actions_secrets","Edit","mcp__airas__search_papers","Agent","WebFetch"],"sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
+{"type":"data-flow-records","v":1,"sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef","records":[{"response_id":"msg_011CiGzBbqzrrVT278dQKvdB","listed":["msg_011CiGzAJVwRs4s3Jm2TopmP"]}]}
+{"type":"data-flow-records","v":1,"sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef","records":[{"response_id":"msg_011CiGzBv4NfKv8PYEf8pfzy","listed":["msg_011CiGzBbqzrrVT278dQKvdB"]}]}
+{"type":"last-prompt","lastPrompt":"再起動しｍした","leafUuid":"47d91656-933c-444e-a4f1-36045ac3bc80","sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
+{"type":"ai-title","aiTitle":"Auto-research SKILL.md の Lean ツリー図","sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
+{"type":"mode","mode":"normal","sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
+{"type":"permission-mode","permissionMode":"auto","sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
+{"type":"session-owner","accountUuid":"94761b10-4ed5-4615-bde8-dfd3e2db1683","organizationUuid":"e19932c1-cf79-4ba4-897c-dd55b42365a5","via":"login","sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
+{"type":"atis-latch","atis":"","sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
+{"type":"tools-used","tools":["Read","Bash","ToolSearch","AskUserQuestion","mcp__airas__prepare_repository","mcp__airas__set_github_actions_secrets","Edit","mcp__airas__search_papers","Agent","WebFetch","SubagentHandback"],"sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
+{"type":"api-request-route","provider":"anthropic","credential":"login","sessionId":"dd17068e-8688-4438-82a2-f5ec4939e0ef"}
