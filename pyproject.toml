@@ -3,8 +3,17 @@ name = "experiment"
 version = "0.1.0"
 # 検証機構の呼び出しの観測が、実験の Python に 3.12 以上を求める
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["numpy", "pydantic", "torch"]
 
 # 実験コードは、パッケージとして入れずに、リポジトリの根から動かす
 [tool.uv]
 package = false
+
+# torch は、GPU 用の部品を含まない CPU 版を入れる
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

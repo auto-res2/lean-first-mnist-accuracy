@@ -1,0 +1,77 @@
+{
+  "setup_command": [
+    "uv",
+    "sync",
+    "--frozen",
+    "--python",
+    "3.12"
+  ],
+  "command": [
+    ".venv/bin/python",
+    "src/run_experiment.py"
+  ],
+  "code_paths": [
+    "src"
+  ],
+  "parallelism": {
+    "threadCount": 4,
+    "processCount": 1,
+    "gpuCount": 0
+  },
+  "datasets": [
+    {
+      "name": "mnist",
+      "path": "data/mnist.npz",
+      "arrays": [
+        "x_train",
+        "y_train",
+        "x_test",
+        "y_test"
+      ],
+      "test_arrays": [
+        "x_test",
+        "y_test"
+      ],
+      "sanity": [
+        {
+          "key": "x_train",
+          "shape": [
+            60000,
+            28,
+            28
+          ]
+        },
+        {
+          "key": "y_train",
+          "shape": [
+            60000
+          ]
+        },
+        {
+          "key": "x_test",
+          "shape": [
+            10000,
+            28,
+            28
+          ]
+        },
+        {
+          "key": "y_test",
+          "shape": [
+            10000
+          ]
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    "results"
+  ],
+  "watch_writes": [
+    "data"
+  ],
+  "watch_reads": [
+    "data",
+    "results"
+  ]
+}
