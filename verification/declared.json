@@ -1,0 +1,170 @@
+{
+ "declaredCommit": "7175f783e3122b2ddc8656f6cde93aad1857b3ad",
+ "evaluation": {
+  "failedValue": "0",
+  "flagOutput": "accuracy_computed",
+  "function": {
+   "name": "run_experiment.compute_accuracy",
+   "settings": [],
+   "specification": "metricSpec"
+  },
+  "output": "accuracy",
+  "outputFile": "results/metrics.json",
+  "outputWriters": [
+   "run_experiment.write_metrics"
+  ]
+ },
+ "inference": {
+  "function": {
+   "name": "run_experiment.predict_labels",
+   "settings": [],
+   "specification": "predictSpec"
+  },
+  "generator": null,
+  "mode": "eval",
+  "seed": null,
+  "targets": [
+   "y_train",
+   "y_test"
+  ]
+ },
+ "initialization": {
+  "function": {
+   "name": "run_experiment.initialize_model",
+   "settings": [],
+   "specification": "initializeSpec"
+  },
+  "generator": "torch._C.Generator",
+  "layers": [
+   {
+    "kind": "Linear",
+    "size": [
+     784,
+     512
+    ]
+   },
+   {
+    "kind": "ReLU",
+    "size": []
+   },
+   {
+    "kind": "Linear",
+    "size": [
+     512,
+     10
+    ]
+   }
+  ],
+  "seed": 0
+ },
+ "loading": {
+  "answerFile": null,
+  "evaluationFunctions": [
+   "run_experiment.compute_accuracy"
+  ],
+  "features": [
+   "x_train",
+   "x_test"
+  ],
+  "function": {
+   "name": "run_experiment.load_dataset",
+   "settings": [
+    [
+     "path",
+     "\"data/mnist.npz\""
+    ]
+   ],
+   "specification": "loadSpec"
+  },
+  "targets": [
+   "y_train",
+   "y_test"
+  ],
+  "testData": {
+   "locations": [
+    "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz"
+   ],
+   "rowHashes": []
+  }
+ },
+ "mnist": {
+  "checksum": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "fields": [
+   {
+    "count": 10000,
+    "name": "x_test",
+    "shape": [
+     28,
+     28
+    ],
+    "type": "uint8"
+   },
+   {
+    "count": 60000,
+    "name": "x_train",
+    "shape": [
+     28,
+     28
+    ],
+    "type": "uint8"
+   },
+   {
+    "count": 10000,
+    "name": "y_test",
+    "shape": [],
+    "type": "uint8"
+   },
+   {
+    "count": 60000,
+    "name": "y_train",
+    "shape": [],
+    "type": "uint8"
+   }
+  ],
+  "location": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+  "name": "mnist"
+ },
+ "mnistLocation": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+ "preprocessing": {
+  "function": {
+   "name": "run_experiment.preprocess_images",
+   "settings": [
+    [
+     "divisor",
+     "255"
+    ]
+   ],
+   "specification": "preprocessSpec"
+  },
+  "generator": null,
+  "seed": null
+ },
+ "threshold": "97/100",
+ "training": {
+  "epochFunction": "run_experiment.train_epoch",
+  "function": {
+   "name": "run_experiment.train_model",
+   "settings": [],
+   "specification": "trainSpec"
+  },
+  "generator": null,
+  "seed": null
+ },
+ "trainingSettings": {
+  "ranges": null,
+  "settings": [
+   [
+    "epochs",
+    "5"
+   ],
+   [
+    "batch_size",
+    "100"
+   ],
+   [
+    "learning_rate",
+    "0.001"
+   ]
+  ]
+ }
+}
