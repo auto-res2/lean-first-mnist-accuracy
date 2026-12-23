@@ -3,7 +3,7 @@ import CodeSpecificationTemplate
 
 open MlReliabilityConditions
 
-def declaredCommit : String := "af9c55edb756fe30c1ce074da52035b0d4c8837b"
+def declaredCommit : String := "7175f783e3122b2ddc8656f6cde93aad1857b3ad"
 
 namespace Specifications
 
@@ -140,7 +140,7 @@ noncomputable def metricSpec : Specification :=
 
 end Specifications
 
-opaque mnistLocation : String
+def mnistLocation : String := "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz"
 
 def mnist : DeclaredDataset :=
   { name := "mnist"
