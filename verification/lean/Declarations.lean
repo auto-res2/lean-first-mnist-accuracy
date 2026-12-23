@@ -3,7 +3,7 @@ import CodeSpecificationTemplate
 
 open MlReliabilityConditions
 
-def declaredCommit : String := "0000000000000000000000000000000000000000"
+def declaredCommit : String := "af9c55edb756fe30c1ce074da52035b0d4c8837b"
 
 namespace Specifications
 
