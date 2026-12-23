@@ -1,0 +1,243 @@
+{
+ "children": [
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [],
+       "counterexamples": [],
+       "definition": "",
+       "kind": "R",
+       "name": "CommitCondition.checkoutObserved",
+       "operator": "",
+       "reason": "",
+       "theorem": "Proved.n0",
+       "verdict": "axiom",
+       "way": "公理 A1〜A3 の文"
+      },
+      {
+       "children": [],
+       "counterexamples": [],
+       "definition": "",
+       "kind": "R",
+       "name": "CommitCondition.checkoutRecorded",
+       "operator": "",
+       "reason": "",
+       "theorem": "Proved.n1",
+       "verdict": "axiom",
+       "way": "公理 A1〜A3 の文"
+      },
+      {
+       "children": [],
+       "counterexamples": [],
+       "definition": "",
+       "kind": "R",
+       "name": "DigestMatches",
+       "operator": "",
+       "reason": "",
+       "theorem": "Proved.n2",
+       "verdict": "true",
+       "way": "中核の計算"
+      },
+      {
+       "children": [],
+       "counterexamples": [],
+       "definition": "",
+       "kind": "R",
+       "name": "CommitCondition.readByParser",
+       "operator": "",
+       "reason": "",
+       "theorem": "Proved.n3",
+       "verdict": "axiom",
+       "way": "公理 A1〜A3 の文"
+      },
+      {
+       "children": [],
+       "counterexamples": [],
+       "definition": "",
+       "kind": "R",
+       "name": "CommitCondition.passedToLean",
+       "operator": "",
+       "reason": "",
+       "theorem": "Proved.n4",
+       "verdict": "axiom",
+       "way": "公理 A1〜A3 の文"
+      },
+      {
+       "children": [],
+       "counterexamples": [],
+       "definition": "",
+       "kind": "R",
+       "name": "CommitCondition.commitMatches",
+       "operator": "",
+       "reason": "",
+       "theorem": "Proved.n5",
+       "verdict": "true",
+       "way": "中核の計算"
+      },
+      {
+       "children": [],
+       "counterexamples": [],
+       "definition": "",
+       "kind": "R",
+       "name": "CommitCondition.declarationBeforeRun",
+       "operator": "",
+       "reason": "",
+       "theorem": "Proved.n6",
+       "verdict": "true",
+       "way": "中核の計算"
+      }
+     ],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "CommitCondition",
+     "operator": "and",
+     "reason": "",
+     "theorem": "Proved.n7",
+     "verdict": "true",
+     "way": "子の定理から"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.builtFromJudgedCommit",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n8",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.hasSentences",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n9",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.sentencesPointToNodes",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n10",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.embeddedValuesMatch",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n11",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.declaredValuesBound",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n12",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.noWrittenNumbers",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n13",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.judgedPass",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n14",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.mainClaimStated",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n15",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.falseNodesNegated",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n16",
+     "verdict": "true",
+     "way": "中核の計算"
+    },
+    {
+     "children": [],
+     "counterexamples": [],
+     "definition": "",
+     "kind": "R",
+     "name": "WritesPaper.mainNotRewritten",
+     "operator": "",
+     "reason": "",
+     "theorem": "Proved.n17",
+     "verdict": "true",
+     "way": "中核の計算"
+    }
+   ],
+   "counterexamples": [],
+   "definition": "C_WritesPaper",
+   "kind": "C",
+   "name": "c1",
+   "operator": "and",
+   "reason": "",
+   "theorem": "Proved.c1",
+   "verdict": "true",
+   "way": "子の定理から"
+  }
+ ],
+ "counterexamples": [],
+ "definition": "",
+ "kind": "T",
+ "name": "TP",
+ "operator": "and",
+ "reason": "",
+ "theorem": "Proved.TP",
+ "verdict": "true",
+ "way": "子の定理から"
+}

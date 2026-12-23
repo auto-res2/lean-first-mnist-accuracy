@@ -1,0 +1,442 @@
+{
+ "paperCheck": {
+  "source": "paper/main.tex",
+  "buildCommit": "5aac55d5d145b5258c1b9f00fd57b017f6f8a255",
+  "sourceMatchesBuildCommit": true,
+  "judgedCommit": "4b16107e574d023d59918941894d39647e66c448",
+  "sentences": [
+   [
+    "データセット \\decl{mnist.name} をダウンロードして読み込み、訓練の画像とテストの画像を前処理し、モデルを初期化して学習し、テストの画像で推論し、正解率を計算した。",
+    "T0"
+   ],
+   [
+    "得られた正解率は \\val{outputs.accuracy.0} で、閾値 \\decl{threshold} を上回る。",
+    "T0/T3"
+   ],
+   [
+    "本研究は、データセット \\decl{mnist.name} のダウンロードから正解率の計算までの工程を行い、得られた正解率が一つで、数があり、閾値 \\decl{threshold} を上回ることを示す\\cite{repository}。",
+    "T0"
+   ],
+   [
+    "データセット \\decl{mnist.name} をダウンロードし、ファイルを得る。",
+    "T0/c1"
+   ],
+   [
+    "訓練の画像の欄 \\decl{mnist.fields.1.name} は \\decl{mnist.fields.1.count} 件、テストの画像の欄 \\decl{mnist.fields.0.name} は \\decl{mnist.fields.0.count} 件で、どちらも一件の形は縦 \\decl{mnist.fields.1.shape.0}、横 \\decl{mnist.fields.1.shape.1} である。",
+    "T0/c1"
+   ],
+   [
+    "正解の欄 \\decl{mnist.fields.3.name} は \\decl{mnist.fields.3.count} 件、\\decl{mnist.fields.2.name} は \\decl{mnist.fields.2.count} 件である。",
+    "T0/c1"
+   ],
+   [
+    "ダウンロードしたファイルを関数 \\decl{loading.function.name} で読み込み、データセットを得る。",
+    "T0/c2"
+   ],
+   [
+    "訓練の画像とテストの画像を、関数 \\decl{preprocessing.function.name} で前処理する。",
+    "T0/c3"
+   ],
+   [
+    "この関数の設定値 divisor は \\decl{preprocessing.function.settings.divisor} で、前処理に統計量は使わない。",
+    "T0/c3"
+   ],
+   [
+    "モデルは、大きさ \\decl{initialization.layers.0.size.0}、\\decl{initialization.layers.0.size.1} の \\decl{initialization.layers.0.kind}、\\decl{initialization.layers.1.kind}、大きさ \\decl{initialization.layers.2.size.0}、\\decl{initialization.layers.2.size.1} の \\decl{initialization.layers.2.kind} の層からなる。",
+    "T0/c4"
+   ],
+   [
+    "モデルの初期化では、シードを \\decl{initialization.seed} とし、重みのファイルは読まない。",
+    "T0/c4"
+   ],
+   [
+    "初期化したモデルを、前処理した訓練の画像と訓練の正解で学習し、学習したモデルを得る。",
+    "T0/c5"
+   ],
+   [
+    "最適化手法には Adam、損失関数には CrossEntropyLoss を使う。",
+    "T0/c5"
+   ],
+   [
+    "エポック数は \\decl{trainingSettings.settings.epochs}、バッチサイズは \\decl{trainingSettings.settings.batch_size}、学習率は \\decl{trainingSettings.settings.learning_rate} である。",
+    "T0/c5"
+   ],
+   [
+    "学習したモデルで、前処理したテストの画像を \\decl{inference.mode} のモードで推論し、予測値を得る。",
+    "T0/c6"
+   ],
+   [
+    "予測値とテストの正解から、関数 \\decl{evaluation.function.name} で \\decl{evaluation.output} の値を計算する。",
+    "T0/c7"
+   ],
+   [
+    "得られた正解率は一つである。",
+    "T0/T1"
+   ],
+   [
+    "得られた正解率には数がある。",
+    "T0/T2"
+   ],
+   [
+    "その数は \\val{outputs.accuracy.0} であり、閾値 \\decl{threshold} を上回る。",
+    "T0/T3"
+   ],
+   [
+    "宣言したデータセット、前処理、モデル、学習の設定で各工程を行い、テストの画像での正解率 \\val{outputs.accuracy.0} を得て、これは閾値 \\decl{threshold} を上回る。",
+    "T0"
+   ]
+  ],
+  "unpointedSentences": [],
+  "embeddedValueChecksums": [
+   [
+    "outputs.accuracy.0",
+    "1bf976d8170a33c8f3870c5cd1a870a9c046fdd7b5102fa8cb826f511f7b75bb"
+   ],
+   [
+    "decl:evaluation.function.name",
+    "5e3fdf86a11e17c00bc8847bf562b0a3f3e1d8b16b74376ff35782ae39d14440"
+   ],
+   [
+    "decl:evaluation.output",
+    "5879092f86c5e019a15c84f6e0fbaec3d7d92c18976c93646ae0b010de1146f3"
+   ],
+   [
+    "decl:inference.mode",
+    "1bbd174404efbce95f1af489ef93f4aa0f4d55718f24c3504682216afa7b7fb1"
+   ],
+   [
+    "decl:initialization.layers.0.kind",
+    "e6950b45d25c2027b1ecae90490570d89bb0285e606df6ea24c16377fb0f2cf1"
+   ],
+   [
+    "decl:initialization.layers.0.size.0",
+    "ff108b68b0e9bc1e5a744f80f9ef1b8575c7d041eeb3e8d2eae300347de6e7fc"
+   ],
+   [
+    "decl:initialization.layers.0.size.1",
+    "94f8607915dff25f013e45fc0642fb9830b0fb25ab0ab46d477eaf1061def379"
+   ],
+   [
+    "decl:initialization.layers.1.kind",
+    "a08413c4bcb43cfcc6c85fdf9a761bc386c71160c7fc0872171a27d9aed8775d"
+   ],
+   [
+    "decl:initialization.layers.2.kind",
+    "e6950b45d25c2027b1ecae90490570d89bb0285e606df6ea24c16377fb0f2cf1"
+   ],
+   [
+    "decl:initialization.layers.2.size.0",
+    "94f8607915dff25f013e45fc0642fb9830b0fb25ab0ab46d477eaf1061def379"
+   ],
+   [
+    "decl:initialization.layers.2.size.1",
+    "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+   ],
+   [
+    "decl:initialization.seed",
+    "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+   ],
+   [
+    "decl:loading.function.name",
+    "9f57ffea43b952bbda4cf0feb959d27feb377bd21f833ac9a9ee8009fe9ecd12"
+   ],
+   [
+    "decl:mnist.fields.0.count",
+    "39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df"
+   ],
+   [
+    "decl:mnist.fields.0.name",
+    "930c105eab44796a3b1c228827b9e72124a141eb545a7fd585afc0984f734aad"
+   ],
+   [
+    "decl:mnist.fields.1.count",
+    "d55d01d0341ed0ba2cd99b322e8c5b609254f47d10c7cd12b99b4922effeba44"
+   ],
+   [
+    "decl:mnist.fields.1.name",
+    "f305fad6c68f7d978be84a31c873b902d0f2184a3e2fd47206f9caf41d7b06e1"
+   ],
+   [
+    "decl:mnist.fields.1.shape.0",
+    "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a"
+   ],
+   [
+    "decl:mnist.fields.1.shape.1",
+    "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a"
+   ],
+   [
+    "decl:mnist.fields.2.count",
+    "39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df"
+   ],
+   [
+    "decl:mnist.fields.2.name",
+    "88c58a3d4b8136ff26ebaa9a002f882db3a23121abf684db05076e2d277898a3"
+   ],
+   [
+    "decl:mnist.fields.3.count",
+    "d55d01d0341ed0ba2cd99b322e8c5b609254f47d10c7cd12b99b4922effeba44"
+   ],
+   [
+    "decl:mnist.fields.3.name",
+    "4d9cbc4c4076a139152feae7046ab60810b6d796e09217a42a5ac3ec88978034"
+   ],
+   [
+    "decl:mnist.name",
+    "63af3a9e54e0135458391b2d35b15f872dd05c658f42c629c7a84eb7e9a9ec7a"
+   ],
+   [
+    "decl:preprocessing.function.name",
+    "38b2a4d981652a3b4a52dc9d7e202b725bf75e0a6fc845a2c1a3898a40777a58"
+   ],
+   [
+    "decl:preprocessing.function.settings.divisor",
+    "9556b82499cc0aaf86aee7f0d253e17c61b7ef73d48a295f37d98f08b04ffa7f"
+   ],
+   [
+    "decl:threshold",
+    "2e3cefa38cf905b1e23a1792df7f2d132091dd81e31fcbd4bdc64bc7a1f5aaf6"
+   ],
+   [
+    "decl:trainingSettings.settings.batch_size",
+    "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306"
+   ],
+   [
+    "decl:trainingSettings.settings.epochs",
+    "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+   ],
+   [
+    "decl:trainingSettings.settings.learning_rate",
+    "9fca51987c96ba92d35f303353b7065f31114501c9f2afa37463ff1fdffe8f1f"
+   ]
+  ],
+  "judgedValueChecksums": [
+   [
+    "outputs.accuracy.0",
+    "1bf976d8170a33c8f3870c5cd1a870a9c046fdd7b5102fa8cb826f511f7b75bb"
+   ],
+   [
+    "decl:evaluation.function.name",
+    "5e3fdf86a11e17c00bc8847bf562b0a3f3e1d8b16b74376ff35782ae39d14440"
+   ],
+   [
+    "decl:evaluation.output",
+    "5879092f86c5e019a15c84f6e0fbaec3d7d92c18976c93646ae0b010de1146f3"
+   ],
+   [
+    "decl:inference.mode",
+    "1bbd174404efbce95f1af489ef93f4aa0f4d55718f24c3504682216afa7b7fb1"
+   ],
+   [
+    "decl:initialization.layers.0.kind",
+    "e6950b45d25c2027b1ecae90490570d89bb0285e606df6ea24c16377fb0f2cf1"
+   ],
+   [
+    "decl:initialization.layers.0.size.0",
+    "ff108b68b0e9bc1e5a744f80f9ef1b8575c7d041eeb3e8d2eae300347de6e7fc"
+   ],
+   [
+    "decl:initialization.layers.0.size.1",
+    "94f8607915dff25f013e45fc0642fb9830b0fb25ab0ab46d477eaf1061def379"
+   ],
+   [
+    "decl:initialization.layers.1.kind",
+    "a08413c4bcb43cfcc6c85fdf9a761bc386c71160c7fc0872171a27d9aed8775d"
+   ],
+   [
+    "decl:initialization.layers.2.kind",
+    "e6950b45d25c2027b1ecae90490570d89bb0285e606df6ea24c16377fb0f2cf1"
+   ],
+   [
+    "decl:initialization.layers.2.size.0",
+    "94f8607915dff25f013e45fc0642fb9830b0fb25ab0ab46d477eaf1061def379"
+   ],
+   [
+    "decl:initialization.layers.2.size.1",
+    "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+   ],
+   [
+    "decl:initialization.seed",
+    "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+   ],
+   [
+    "decl:loading.function.name",
+    "9f57ffea43b952bbda4cf0feb959d27feb377bd21f833ac9a9ee8009fe9ecd12"
+   ],
+   [
+    "decl:mnist.fields.0.count",
+    "39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df"
+   ],
+   [
+    "decl:mnist.fields.0.name",
+    "930c105eab44796a3b1c228827b9e72124a141eb545a7fd585afc0984f734aad"
+   ],
+   [
+    "decl:mnist.fields.1.count",
+    "d55d01d0341ed0ba2cd99b322e8c5b609254f47d10c7cd12b99b4922effeba44"
+   ],
+   [
+    "decl:mnist.fields.1.name",
+    "f305fad6c68f7d978be84a31c873b902d0f2184a3e2fd47206f9caf41d7b06e1"
+   ],
+   [
+    "decl:mnist.fields.1.shape.0",
+    "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a"
+   ],
+   [
+    "decl:mnist.fields.1.shape.1",
+    "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a"
+   ],
+   [
+    "decl:mnist.fields.2.count",
+    "39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df"
+   ],
+   [
+    "decl:mnist.fields.2.name",
+    "88c58a3d4b8136ff26ebaa9a002f882db3a23121abf684db05076e2d277898a3"
+   ],
+   [
+    "decl:mnist.fields.3.count",
+    "d55d01d0341ed0ba2cd99b322e8c5b609254f47d10c7cd12b99b4922effeba44"
+   ],
+   [
+    "decl:mnist.fields.3.name",
+    "4d9cbc4c4076a139152feae7046ab60810b6d796e09217a42a5ac3ec88978034"
+   ],
+   [
+    "decl:mnist.name",
+    "63af3a9e54e0135458391b2d35b15f872dd05c658f42c629c7a84eb7e9a9ec7a"
+   ],
+   [
+    "decl:preprocessing.function.name",
+    "38b2a4d981652a3b4a52dc9d7e202b725bf75e0a6fc845a2c1a3898a40777a58"
+   ],
+   [
+    "decl:preprocessing.function.settings.divisor",
+    "9556b82499cc0aaf86aee7f0d253e17c61b7ef73d48a295f37d98f08b04ffa7f"
+   ],
+   [
+    "decl:threshold",
+    "2e3cefa38cf905b1e23a1792df7f2d132091dd81e31fcbd4bdc64bc7a1f5aaf6"
+   ],
+   [
+    "decl:trainingSettings.settings.batch_size",
+    "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306"
+   ],
+   [
+    "decl:trainingSettings.settings.epochs",
+    "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+   ],
+   [
+    "decl:trainingSettings.settings.learning_rate",
+    "9fca51987c96ba92d35f303353b7065f31114501c9f2afa37463ff1fdffe8f1f"
+   ]
+  ],
+  "unboundDeclaredValues": [],
+  "writtenNumbers": [],
+  "falseNodes": [],
+  "negatedSentences": [],
+  "mainRewriteCount": 0
+ },
+ "paperJudgements": [
+  {
+   "sentence": "データセット \\decl{mnist.name} をダウンロードして読み込み、訓練の画像とテストの画像を前処理し、モデルを初期化して学習し、テストの画像で推論し、正解率を計算した。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "得られた正解率は \\val{outputs.accuracy.0} で、閾値 \\decl{threshold} を上回る。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "本研究は、データセット \\decl{mnist.name} のダウンロードから正解率の計算までの工程を行い、得られた正解率が一つで、数があり、閾値 \\decl{threshold} を上回ることを示す\\cite{repository}。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "データセット \\decl{mnist.name} をダウンロードし、ファイルを得る。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "訓練の画像の欄 \\decl{mnist.fields.1.name} は \\decl{mnist.fields.1.count} 件、テストの画像の欄 \\decl{mnist.fields.0.name} は \\decl{mnist.fields.0.count} 件で、どちらも一件の形は縦 \\decl{mnist.fields.1.shape.0}、横 \\decl{mnist.fields.1.shape.1} である。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "正解の欄 \\decl{mnist.fields.3.name} は \\decl{mnist.fields.3.count} 件、\\decl{mnist.fields.2.name} は \\decl{mnist.fields.2.count} 件である。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "ダウンロードしたファイルを関数 \\decl{loading.function.name} で読み込み、データセットを得る。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "訓練の画像とテストの画像を、関数 \\decl{preprocessing.function.name} で前処理する。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "この関数の設定値 divisor は \\decl{preprocessing.function.settings.divisor} で、前処理に統計量は使わない。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "モデルは、大きさ \\decl{initialization.layers.0.size.0}、\\decl{initialization.layers.0.size.1} の \\decl{initialization.layers.0.kind}、\\decl{initialization.layers.1.kind}、大きさ \\decl{initialization.layers.2.size.0}、\\decl{initialization.layers.2.size.1} の \\decl{initialization.layers.2.kind} の層からなる。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "モデルの初期化では、シードを \\decl{initialization.seed} とし、重みのファイルは読まない。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "初期化したモデルを、前処理した訓練の画像と訓練の正解で学習し、学習したモデルを得る。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "最適化手法には Adam、損失関数には CrossEntropyLoss を使う。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "エポック数は \\decl{trainingSettings.settings.epochs}、バッチサイズは \\decl{trainingSettings.settings.batch_size}、学習率は \\decl{trainingSettings.settings.learning_rate} である。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "学習したモデルで、前処理したテストの画像を \\decl{inference.mode} のモードで推論し、予測値を得る。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "予測値とテストの正解から、関数 \\decl{evaluation.function.name} で \\decl{evaluation.output} の値を計算する。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "得られた正解率は一つである。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "得られた正解率には数がある。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "その数は \\val{outputs.accuracy.0} であり、閾値 \\decl{threshold} を上回る。",
+   "verdict": "pass",
+   "reason": ""
+  },
+  {
+   "sentence": "宣言したデータセット、前処理、モデル、学習の設定で各工程を行い、テストの画像での正解率 \\val{outputs.accuracy.0} を得て、これは閾値 \\decl{threshold} を上回る。",
+   "verdict": "pass",
+   "reason": ""
+  }
+ ]
+}
