@@ -1,0 +1,63 @@
+\documentclass[twocolumn]{jarticle}
+\usepackage{jsaiac}
+\usepackage[dvipdfmx,hidelinks]{hyperref}
+\input{values}
+
+\title{
+\jtitle{mnist のテストの画像での正解率が閾値を上回るモデルの学習}
+}
+
+\author{}
+\affiliate{}
+
+\begin{abstract}
+\target{T0}{データセット \decl{mnist.name} をダウンロードして読み込み、訓練の画像とテストの画像を前処理し、モデルを初期化して学習し、テストの画像で推論し、正解率を計算した。}
+\target{T0/T3}{得られた正解率は \val{outputs.accuracy.0} で、閾値 \decl{threshold} を上回る。}
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{はじめに}
+\target{T0}{本研究は、データセット \decl{mnist.name} のダウンロードから正解率の計算までの工程を行い、得られた正解率が一つで、数があり、閾値 \decl{threshold} を上回ることを示す\cite{repository}。}
+
+\section{手法}
+
+\subsection{データセット}
+\target{T0/c1}{データセット \decl{mnist.name} をダウンロードし、ファイルを得る。}
+\target{T0/c1}{訓練の画像の欄 \decl{mnist.fields.1.name} は \decl{mnist.fields.1.count} 件、テストの画像の欄 \decl{mnist.fields.0.name} は \decl{mnist.fields.0.count} 件で、どちらも一件の形は縦 \decl{mnist.fields.1.shape.0}、横 \decl{mnist.fields.1.shape.1} である。}
+\target{T0/c1}{正解の欄 \decl{mnist.fields.3.name} は \decl{mnist.fields.3.count} 件、\decl{mnist.fields.2.name} は \decl{mnist.fields.2.count} 件である。}
+\target{T0/c2}{ダウンロードしたファイルを関数 \decl{loading.function.name} で読み込み、データセットを得る。}
+
+\subsection{前処理}
+\target{T0/c3}{訓練の画像とテストの画像を、関数 \decl{preprocessing.function.name} で前処理する。}
+\target{T0/c3}{この関数の設定値 divisor は \decl{preprocessing.function.settings.divisor} で、前処理に統計量は使わない。}
+
+\subsection{モデル}
+\target{T0/c4}{モデルは、大きさ \decl{initialization.layers.0.size.0}、\decl{initialization.layers.0.size.1} の \decl{initialization.layers.0.kind}、\decl{initialization.layers.1.kind}、大きさ \decl{initialization.layers.2.size.0}、\decl{initialization.layers.2.size.1} の \decl{initialization.layers.2.kind} の層からなる。}
+\target{T0/c4}{モデルの初期化では、シードを \decl{initialization.seed} とし、重みのファイルは読まない。}
+
+\subsection{学習}
+\target{T0/c5}{初期化したモデルを、前処理した訓練の画像と訓練の正解で学習し、学習したモデルを得る。}
+\target{T0/c5}{最適化手法には Adam、損失関数には CrossEntropyLoss を使う。}
+\target{T0/c5}{エポック数は \decl{trainingSettings.settings.epochs}、バッチサイズは \decl{trainingSettings.settings.batch_size}、学習率は \decl{trainingSettings.settings.learning_rate} である。}
+
+\section{実験}
+
+\subsection{推論と評価}
+\target{T0/c6}{学習したモデルで、前処理したテストの画像を \decl{inference.mode} のモードで推論し、予測値を得る。}
+\target{T0/c7}{予測値とテストの正解から、関数 \decl{evaluation.function.name} で \decl{evaluation.output} の値を計算する。}
+
+\subsection{結果}
+\target{T0/T1}{得られた正解率は一つである。}
+\target{T0/T2}{得られた正解率には数がある。}
+\target{T0/T3}{その数は \val{outputs.accuracy.0} であり、閾値 \decl{threshold} を上回る。}
+
+\section{おわりに}
+\target{T0}{宣言したデータセット、前処理、モデル、学習の設定で各工程を行い、テストの画像での正解率 \val{outputs.accuracy.0} を得て、これは閾値 \decl{threshold} を上回る。}
+
+\begin{thebibliography}{9}
+\bibitem{repository} この研究のリポジトリ: \url{https://github.com/auto-res2/lean-first-mnist-accuracy}
+\end{thebibliography}
+
+\end{document}
