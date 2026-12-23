@@ -21,6 +21,7 @@
   "datasets": [
     {
       "name": "mnist",
+      "location": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
       "path": "data/mnist.npz",
       "arrays": [
         "x_train",
